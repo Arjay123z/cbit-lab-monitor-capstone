@@ -321,3 +321,17 @@
   background: #ffffff;
   border: 1px dashed #7a869a;
 }
+
+.sp-link {
+  display: block;
+  margin-top: 2px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: underline;
+  cursor: pointer;
+}

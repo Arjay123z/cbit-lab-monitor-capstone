@@ -158,7 +158,7 @@ function Notifications() {
               onClick={() => setPickedId(c.id)}
             >
               <strong>
-                <TriangleAlert size={16} /> Application Rule Conflict Detected
+                <TriangleAlert size={16} /> Application rule conflict detected
               </strong>
               <span>
                 {c.workstation}, {c.student}, {c.application}, {c.time}
@@ -208,7 +208,7 @@ function Notifications() {
               disabled={done}
               onClick={() => handleRespond('dismissed')}
             >
-              Dismiss Notification
+              Dismiss notification
             </button>
             <button
               type="button"
@@ -216,7 +216,7 @@ function Notifications() {
               disabled={done}
               onClick={() => handleRespond('warned')}
             >
-              Issue Warning
+              Issue warning
             </button>
             <button
               type="button"
@@ -224,7 +224,7 @@ function Notifications() {
               disabled={done}
               onClick={() => handleRespond('closure')}
             >
-              Request Application Closure
+              Request application closure
             </button>
           </div>
           <p className="nt-help">

@@ -54,6 +54,15 @@ function Dashboard() {
     const total = labWorkstations.length
     const connected = labWorkstations.filter((w) => w.status === 'connected').length
     const disconnected = total - connected
+    const violations = labWorkstations.filter((w) => w.ruleConflict).length
+    const nostudent = labWorkstations.filter((w) => !w.studentName).length
+
+    function show(w: Workstation) {
+        if (filter === 'violations') return w.ruleConflict
+        if (filter === 'offline') return w.status === 'disconnected'
+        if (filter === 'nostudent') return !w.studentName
+        return true
+    }
 
     const navigate = useNavigate()
     const { conflicts } = useConflicts()
@@ -64,6 +73,8 @@ function Dashboard() {
     const pending = pendingItems.length
     const [connectionLost, setConnectionLost] = useState(false)
     const [openWs, setOpenWs] = useState<Workstation | null>(null)
+    const [filter, setFilter] = useState<'all' | 'violations' | 'offline' | 'nostudent'>('all')
+    const [compact, setCompact] = useState(false)
     const demo = (
         <div className="dash-demo">
             <span>Prototype demo controls:</span>
@@ -175,28 +186,79 @@ function Dashboard() {
                     </p>
                     <p className="dash-number">{pending}</p>
                     <p className="dash-small">needs review</p>
+                    <button
+                        type="button"
+                        className="dash-linkbtn"
+                        onClick={() => navigate('/instructor/notifications')}
+                    >
+                        Open notifications
+                    </button>
                 </div>
             </div>
 
             <div className="dash-body">
                 <section className="dash-panel">
+                    <div className="dash-toolbar">
+                        <div className="dash-filters">
+                            {([
+                                ['all', `All ${total}`],
+                                ['violations', `Violations ${violations}`],
+                                ['offline', `Offline ${disconnected}`],
+                                ['nostudent', `No student ${nostudent}`],
+                            ] as const).map(([key, label]) => (
+                                <button
+                                    key={key}
+                                    type="button"
+                                    className={filter === key ? 'dash-filter dash-filter-on' : 'dash-filter'}
+                                    onClick={() => setFilter(key)}
+                                >
+                                    {label}
+                                </button>
+                            ))}
+                        </div>
+                        <div className="dash-view">
+                            <button
+                                type="button"
+                                className={!compact ? 'dash-filter dash-filter-on' : 'dash-filter'}
+                                onClick={() => setCompact(false)}
+                            >
+                                Previews
+                            </button>
+                            <button
+                                type="button"
+                                className={compact ? 'dash-filter dash-filter-on' : 'dash-filter'}
+                                onClick={() => setCompact(true)}
+                            >
+                                Compact
+                            </button>
+                        </div>
+                    </div>
                     <div className="dash-desk">
                         <Monitor size={16} />
                         Front of room. Instructor desk
                     </div>
 
-                    {rows.map((row) => (
-                        <div key={row}>
-                            <p className="dash-row-label">Row {row}</p>
-                            <div className="dash-row">
-                                {labWorkstations
-                                    .filter((w) => w.row === row)
-                                    .map((w) => (
-                                        <WorkstationCard key={w.id} workstation={w} onOpen={setOpenWs} />
+                    {rows.map((row) => {
+                        const inRow = labWorkstations.filter(
+                            (w) => w.row === row && show(w),
+                        )
+                        if (inRow.length === 0) return null
+                        return (
+                            <div key={row}>
+                                <p className="dash-row-label">Row {row}</p>
+                                <div className="dash-row">
+                                    {inRow.map((w) => (
+                                        <WorkstationCard
+                                            key={w.id}
+                                            workstation={w}
+                                            compact={compact}
+                                            onOpen={setOpenWs}
+                                        />
                                     ))}
+                                </div>
                             </div>
-                        </div>
-                    ))}
+                        )
+                    })}
                 </section>
 
                 <aside className="dash-side">
@@ -208,7 +270,7 @@ function Dashboard() {
                             ) : (pendingItems.map((c) => (
                                 <div key={c.id} className="dash-alert">
                                     <p className="dash-alert-title">
-                                        <TriangleAlert size={16} /> Application Rule Conflict Detected
+                                        <TriangleAlert size={16} /> Application rule conflict detected
                                     </p>
                                     <p className="dash-alert-detail">
                                         {c.workstation}, {c.student}, {c.application}, {c.time}
