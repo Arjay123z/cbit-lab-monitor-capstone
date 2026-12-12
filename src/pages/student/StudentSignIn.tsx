@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { CircleCheck, CircleX, TriangleAlert } from 'lucide-react'
 import { useStudent } from '../../context/studentContext'
+import MonitoredDialog from '../../components/student/MonitoredDialog'
 import './StudentPages.css'
 
 type SignedOutState = {
@@ -16,6 +17,7 @@ function StudentSignIn() {
   const { signIn } = useStudent()
   const [studentId, setStudentId] = useState('')
   const [error, setError] = useState('')
+  const [showInfo, setShowInfo] = useState(false)
 
   const state = location.state as SignedOutState
   const signedOut = state?.signedOut === true
@@ -62,17 +64,22 @@ function StudentSignIn() {
           <TriangleAlert size={16} />
           <div>
             <strong>Monitoring starts when you sign in</strong>
-            <p>
-              While this session is active and you are signed in, your
-              instructor can see your screen preview and the applications you
-              run. Monitoring stops when you sign out or the session ends. Use
-              this computer according to your instructor’s instructions.
-              Signing in records which account is used on this computer. It
-              does not confirm who is using it.
+                       <p>
+              Your instructor can see your screen and the apps you open while
+              you are signed in during a session.
             </p>
+            <button
+              type="button"
+              className="sp-link"
+              onClick={() => setShowInfo(true)}
+            >
+              What is monitored?
+            </button>
           </div>
         </div>
       )}
+      
+      {showInfo && <MonitoredDialog onClose={() => setShowInfo(false)} />}
 
       <label htmlFor="studentId">Student ID</label>
       <input
