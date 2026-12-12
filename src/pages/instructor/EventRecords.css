@@ -230,3 +230,11 @@
     width: 100%;
   }
 }
+
+.er-back {
+  margin-bottom: 16px;
+}
+
+.er-detail-card {
+  max-width: 560px;
+}

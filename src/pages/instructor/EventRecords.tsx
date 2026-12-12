@@ -9,15 +9,18 @@ type Tab = 'events' | 'usage'
 function EventRecords() {
   const [tab, setTab] = useState<Tab>('events')
   const [sessionId, setSessionId] = useState(sessionOptions[0].id)
+  const [viewing, setViewing] = useState(false)  
 
   const session =
     sessionOptions.find((s) => s.id === sessionId) ?? sessionOptions[0]
 
   return (
     <div className="er">
-      <h1>Event Records</h1>
+      <h1>{viewing ? 'Event details' : 'Event Records'}</h1>
       <p className="er-subtitle">
-        Events of your sessions, and workstation usage history.
+        {viewing
+          ? 'One recorded event. Screen previews are not stored.'
+          : 'Events of your sessions, and workstation usage history.'}
       </p>
 
       <div className="er-tabs" role="tablist">
@@ -26,7 +29,10 @@ function EventRecords() {
           role="tab"
           aria-selected={tab === 'events'}
           className={tab === 'events' ? 'er-tab er-tab-on' : 'er-tab'}
-          onClick={() => setTab('events')}
+          onClick={() => {
+            setTab('events')
+            setViewing(false)
+          }}
         >
           Session events
         </button>
@@ -43,7 +49,10 @@ function EventRecords() {
 
       {tab === 'events' ? (
         <>
-          <div className="er-field er-session-field">
+          <div
+            className="er-field er-session-field"
+            hidden={viewing}
+          >
             <label htmlFor="erSession">Session</label>
             <select
               id="erSession"
@@ -59,7 +68,7 @@ function EventRecords() {
             </select>
             <p className="er-small">You see only your own sessions.</p>
           </div>
-          <SessionEvents key={session.id} session={session} />
+          <SessionEvents key={session.id} session={session} onViewing={setViewing} />
         </>
       ) : (
         <UsageHistory />
