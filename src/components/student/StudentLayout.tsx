@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { FileText, Monitor, MonitorOff, RefreshCw, Upload } from 'lucide-react'
 import { useAutosave } from '../../context/autosaveContext'
@@ -6,6 +6,7 @@ import { useSession } from '../../context/sessionContext'
 import { useStudent } from '../../context/studentContext'
 import { THIS_WORKSTATION } from '../../data/studentClient'
 import { isUnsynced } from '../../data/savedFiles'
+import { usePersistentState } from '../../hooks/usePersistentState'
 import SignOutDialog from './SignOutDialog'
 import './StudentLayout.css'
 
@@ -18,11 +19,30 @@ const links = [
 function StudentLayout() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const frozen = pathname === '/student/freeze' || pathname === '/student/exam'
   const { session } = useSession()
+  const isExam = session?.type === 'Laboratory Examination'
+  const frozen =
+    isExam || pathname === '/student/freeze' || pathname === '/student/exam'
   const { student, signOut } = useStudent()
   const { files, syncAll } = useAutosave()
   const [confirming, setConfirming] = useState(false)
+    const [lost] = usePersistentState('connection-lost', false)
+  const prevLost = useRef(lost)
+
+  // Follow the instructor's "connection loss" switch, only when it changes.
+  useEffect(() => {
+    if (prevLost.current === lost) return
+    prevLost.current = lost
+    if (!student) return
+    navigate(lost ? '/student/server-unavailable' : '/student/reconnected')
+  }, [lost, student, navigate])
+
+  // When the running session is an examination, go to Freeze mode.
+  useEffect(() => {
+    if (student && isExam && pathname === '/student/materials') {
+      navigate('/student/freeze', { replace: true })
+    }
+  }, [student, isExam, pathname, navigate])
 
   const monitoring = student !== null && session !== null
   const unsynced = student

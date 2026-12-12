@@ -15,7 +15,7 @@ function NoActiveSession() {
       </p>
       <button
         type="button"
-        className="sp-primary"
+        className="sp-primary sp-go"
         onClick={() => navigate('/student/sign-in')}
       >
         Sign in

@@ -1,14 +1,30 @@
 import { useState } from 'react'
 import { CircleCheck, Clock, Info, Inbox } from 'lucide-react'
 import { useSession } from '../../context/sessionContext'
+import { useSubmissions } from '../../context/submissionContext'
+import { useLab } from '../../context/labContext'
 import { initialSubmissions } from '../../data/submissions'
-import type { SubmittedFile } from '../../data/submissions'
+import type { SubmittedFile, SubmissionRow } from '../../data/submissions'
 import EmptyState from '../../components/EmptyState'
 import './Submissions.css'
 
 function Submissions() {
   const { session } = useSession()
-  const [rows] = useState(initialSubmissions)
+  const { submissions } = useSubmissions()
+  const { students } = useLab()
+
+  const rows: SubmissionRow[] = initialSubmissions.map((r) => ({
+    ...r,
+    files: [...r.files],
+  }))
+  for (const s of submissions) {
+    if (s.status !== 'Received') continue
+    const name = students.find((st) => st.id === s.studentId)?.name ?? s.studentId
+    const file: SubmittedFile = { name: s.fileName, time: s.time }
+    const row = rows.find((r) => r.student === name)
+    if (row) row.files.push(file)
+    else rows.push({ id: s.studentId, student: name, files: [file] })
+  }
   const [notice, setNotice] = useState('')
 
   function handleOpen(file: SubmittedFile) {

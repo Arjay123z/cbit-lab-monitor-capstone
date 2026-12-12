@@ -13,6 +13,7 @@ import { THIS_WORKSTATION } from "../../data/studentClient";
 import './Dashboard.css'
 import { resetDemoData } from "../../utils/resetDemo";
 import { useLab } from "../../context/labContext";
+import { usePersistentState } from '../../hooks/usePersistentState'
 
 
 const rows = ['A', 'B', 'C', 'D'] as const
@@ -71,7 +72,7 @@ function Dashboard() {
         ? []
         : conflicts.filter((c) => c.status === 'pending')
     const pending = pendingItems.length
-    const [connectionLost, setConnectionLost] = useState(false)
+    const [connectionLost, setConnectionLost] = usePersistentState('connection-lost', false)    
     const [openWs, setOpenWs] = useState<Workstation | null>(null)
     const [filter, setFilter] = useState<'all' | 'violations' | 'offline' | 'nostudent'>('all')
     const [compact, setCompact] = useState(false)
