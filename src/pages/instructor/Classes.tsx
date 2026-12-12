@@ -112,7 +112,7 @@ function Classes() {
 
   return (
     <div className="classes">
-      <h1>Class Management and Enrollment</h1>
+      <h1>Classes</h1>
       <p className="cls-subtitle">
         Classes you own, and the students enrolled in each.
       </p>

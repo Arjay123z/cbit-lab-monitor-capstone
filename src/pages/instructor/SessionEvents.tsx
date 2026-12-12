@@ -4,9 +4,10 @@ import type { SessionOption } from '../../data/events'
 
 type Props = {
   session: SessionOption
+  onViewing: (viewing: boolean) => void
 }
 
-function SessionEvents({ session }: Props) {
+function SessionEvents({ session, onViewing }: Props) {
   const [selectedId, setSelectedId] = useState('')
 
   const events = eventRecords.filter((e) => e.sessionId === session.id)
@@ -21,91 +22,100 @@ function SessionEvents({ session }: Props) {
     )
   }
 
-  return (
-    <div className="er-layout">
-      <div className="er-table-wrap">
-        <table className="er-table">
-          <thead>
-            <tr>
-              <th>Detected</th>
-              <th>Workstation</th>
-              <th>Student</th>
-              <th>Event</th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
-            {events.map((e) => (
-              <tr
-                key={e.id}
-                className={e.id === selectedId ? 'er-row-on' : undefined}
-              >
-                <td>{e.detected}</td>
-                <td>{e.workstation ?? 'None'}</td>
-                <td>{e.student ?? 'None'}</td>
-                <td>{e.label}</td>
-                <td>
-                  <button
-                    type="button"
-                    className="er-btn er-btn-small"
-                    onClick={() => setSelectedId(e.id)}
-                  >
-                    Details
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+  if (selected) {
+    return (
+      <div className="er-detail-view">
+        <button
+          type="button"
+          className="er-btn er-back"
+          onClick={() => {
+            setSelectedId('')
+            onViewing(false)
+          }}
+        >
+          Back to events
+        </button>
 
-      <aside className="er-side">
-        <h3>Event details</h3>
-        {selected ? (
-          <>
-            <dl className="er-facts">
-              <div>
-                <dt>Event type</dt>
-                <dd>{selected.kind}</dd>
-              </div>
-              <div>
-                <dt>Detected</dt>
-                <dd>{selected.detected}</dd>
-              </div>
-              <div>
-                <dt>Recorded by server</dt>
-                <dd>{selected.recorded ?? 'Unavailable'}</dd>
-              </div>
-              <div>
-                <dt>Session</dt>
-                <dd>{session.name}</dd>
-              </div>
-              <div>
-                <dt>Workstation</dt>
-                <dd>{selected.workstation ?? 'Unavailable'}</dd>
-              </div>
-              <div>
-                <dt>Student</dt>
-                <dd>{selected.student ?? 'Unavailable'}</dd>
-              </div>
-              <div>
-                <dt>Details</dt>
-                <dd>{selected.details ?? 'Unavailable'}</dd>
-              </div>
-              <div>
-                <dt>Screen at that time</dt>
-                <dd>Unavailable</dd>
-              </div>
-            </dl>
-            <p className="er-small">
-              Screen previews are not stored. Fields with no data read
-              “Unavailable”. Nothing is filled in.
-            </p>
-          </>
-        ) : (
-          <p className="er-small">Choose Details on an event to see it here.</p>
-        )}
-      </aside>
+        <section className="er-side er-detail-card">
+          <h3>Event details</h3>
+          <dl className="er-facts">
+            <div>
+              <dt>Event type</dt>
+              <dd>{selected.label}</dd>
+            </div>
+            <div>
+              <dt>Detected</dt>
+              <dd>{selected.detected}</dd>
+            </div>
+            <div>
+              <dt>Recorded by server</dt>
+              <dd>{selected.recorded ?? 'Unavailable'}</dd>
+            </div>
+            <div>
+              <dt>Session</dt>
+              <dd>{session.name}</dd>
+            </div>
+            <div>
+              <dt>Workstation</dt>
+              <dd>{selected.workstation ?? 'Unavailable'}</dd>
+            </div>
+            <div>
+              <dt>Student</dt>
+              <dd>{selected.student ?? 'Unavailable'}</dd>
+            </div>
+            <div>
+              <dt>Details</dt>
+              <dd>{selected.details ?? 'Unavailable'}</dd>
+            </div>
+            <div>
+              <dt>Screen at that time</dt>
+              <dd>Unavailable</dd>
+            </div>
+          </dl>
+          <p className="er-small">
+            Screen previews are not stored. Fields with no data read
+            “Unavailable”. Nothing is filled in.
+          </p>
+        </section>
+      </div>
+    )
+  }
+
+  return (
+    <div className="er-table-wrap">
+      <table className="er-table">
+        <thead>
+          <tr>
+            <th>Detected</th>
+            <th>Workstation</th>
+            <th>Student</th>
+            <th>Event</th>
+            <th />
+          </tr>
+        </thead>
+        <tbody>
+          {events.map((e) => (
+            <tr key={e.id}>
+              <td>{e.detected}</td>
+              <td>{e.workstation ?? '—'}</td>
+              <td>{e.student ?? '—'}</td>
+              <td>{e.label}</td>
+              <td>
+                <button
+                  type="button"
+                  className="er-btn er-btn-small"
+                  onClick={() => {
+                    setSelectedId(e.id)
+                    onViewing(true)
+                  }}
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 }
