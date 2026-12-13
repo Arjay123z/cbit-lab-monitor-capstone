@@ -14,16 +14,19 @@ function InstructorRegister() {
   const [fullName, setFullName] = useState('')
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
-  const [confirm, setConfirm] = useState('')
   const [error, setError] = useState<RegisterError | null>(null)
+  const [usernameError, setUsernameError] = useState('')  
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
-
+    
+    setUsernameError('')
+    setError(null)
+    
     const name = fullName.trim()
     const user = username.trim()
 
-    if (!name || !user || !password || !confirm) {
+    if (!name || !user || !password) {
       setError({
         title: 'Missing information',
         message: 'Fill in every field.',
@@ -32,18 +35,12 @@ function InstructorRegister() {
     }
 
     if (!USERNAME_PATTERN.test(user)) {
-      setError({
-        title: 'Invalid username',
-        message: 'Use 4 to 20 letters, numbers, dots or underscores.',
-      })
+      setUsernameError('Use 4 to 20 letters, numbers, dots or underscores.')
       return
     }
 
     if (instructors.some((i) => i.username.toLowerCase() === user.toLowerCase())) {
-      setError({
-        title: 'Username already taken',
-        message: 'Choose a different username.',
-      })
+      setUsernameError('That username is already in use. Choose another username.')
       return
     }
 
@@ -55,13 +52,6 @@ function InstructorRegister() {
       return
     }
 
-    if (password !== confirm) {
-      setError({
-        title: 'Passwords do not match',
-        message: 'Type the same password in both fields.',
-      })
-      return
-    }
 
     addInstructor(name, user, password)
     setError(null)
@@ -110,11 +100,18 @@ function InstructorRegister() {
           <input
             id="regUsername"
             type="text"
+            className={usernameError ? 'login-input-error' : undefined}
             placeholder="Choose a username"
             autoComplete="username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
           />
+          {usernameError && (
+            <p className="login-field-error" role="alert">
+              <CircleX size={14} />
+              <span>{usernameError}</span>
+            </p>
+          )}
 
           <label htmlFor="regPassword">Password</label>
           <input
@@ -124,16 +121,6 @@ function InstructorRegister() {
             autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-          />
-
-          <label htmlFor="regConfirm">Confirm password</label>
-          <input
-            id="regConfirm"
-            type="password"
-            placeholder="Type the password again"
-            autoComplete="new-password"
-            value={confirm}
-            onChange={(e) => setConfirm(e.target.value)}
           />
 
           {error && (
@@ -151,7 +138,7 @@ function InstructorRegister() {
           </button>
 
           <p className="login-footer">
-            Already have an account? <Link to="/instructor/login">Sign in</Link>
+            Already registered? <Link to="/instructor/login">Back to sign in</Link>
           </p>
         </form>
       </main>

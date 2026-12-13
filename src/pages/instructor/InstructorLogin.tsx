@@ -1,7 +1,7 @@
 import { saveSessions } from '../../services/sessions'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { CircleX, CircleCheck } from 'lucide-react'
 import { instructors } from '../../data/instructor'
 import { useLocation } from "react-router-dom";
@@ -155,6 +155,11 @@ function InstructorLogin() {
             Sign in
           </button>
 
+          <p className="login-footer">
+            New instructor?{' '}
+            <Link to="/instructor/register">Create an instructor account</Link>
+          </p>
+          
           <p className="login-footer">
             Demo: click a field to fill in values.{' '}
             <button type="button" className="login-link" onClick={fillWrong}>
