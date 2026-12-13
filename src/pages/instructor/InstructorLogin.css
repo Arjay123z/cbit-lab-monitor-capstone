@@ -223,3 +223,16 @@
   color: var(--blue);
   cursor: pointer;
 }
+
+.login-card .login-input-error {
+  border-color: #b42318;
+}
+
+.login-card .login-field-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -8px 0 12px;
+  font-size: 12px;
+  color: #b42318;
+}
