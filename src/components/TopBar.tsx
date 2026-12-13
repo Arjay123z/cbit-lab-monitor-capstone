@@ -33,7 +33,7 @@ function TopBar() {
                     </>
                 ) : (
                     <>
-                    <strong>No active sessions</strong>
+                    <strong>No active session</strong>
                     <span className="topbar-text">{selectedClass?.name}</span>
                     </>
                 )}

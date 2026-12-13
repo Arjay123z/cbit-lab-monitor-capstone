@@ -20,7 +20,7 @@ const rows = ['A', 'B', 'C', 'D'] as const
 function Dashboard() {
     const { student } = useStudent()
     const { session } = useSession()
-    const { classes, enrollments } = useLab()
+    const { classes, enrollments, selectedClass } = useLab()
     const classItem = classes.find((c) => c.name === session?.className)
     const labWorkstations: Workstation[] = workstations
         .map((w) => {
@@ -42,7 +42,7 @@ function Dashboard() {
                 : w
         })
         .map((w) =>
-            w.id === THIS_WORKSTATION && student
+            w.id === THIS_WORKSTATION && student && session
                 ? {
                     ...w,
                     studentName: student.name,
@@ -68,9 +68,10 @@ function Dashboard() {
     const navigate = useNavigate()
     const { conflicts } = useConflicts()
     const isExam = session?.type === 'Laboratory Examination'
-    const pendingItems = isExam
-        ? []
-        : conflicts.filter((c) => c.status === 'pending')
+    const pendingItems =
+        !session || isExam
+            ? []
+            : conflicts.filter((c) => c.status === 'pending')
     const pending = pendingItems.length
     const [connectionLost, setConnectionLost] = usePersistentState('connection-lost', false)    
     const [openWs, setOpenWs] = useState<Workstation | null>(null)
@@ -93,30 +94,8 @@ function Dashboard() {
             </button>
         </div>
     )
-    if (!session) {
-    return (
-      <div className="dash">
-        <h1 className="dash-title">Dashboard</h1>
-        <p className="dash-subtitle">No session is running.</p>
-        <div className="dash-card dash-empty">
-          <h2>No active session</h2>
-          <p className="dash-small">
-            Start a session to see your workstations here.
-          </p>
-          <button
-            type="button"
-            className="dash-start"
-            onClick={() => navigate('/instructor/sessions')}
-          >
-            Go to Sessions
-          </button>
-        </div>
-        {demo}
-      </div>
-    )
-  }
 
-      if (connectionLost) {
+      if (connectionLost && session) {
         const known = labWorkstations.filter((w) => w.studentName)
         return (
             <div className="dash">
@@ -150,15 +129,37 @@ function Dashboard() {
     return (
         <div className="dash">
             <h1 className="dash-title">Dashboard</h1>
-            <p className="dash-subtitle">{session.className}. Your lab at a glance</p>
+            <p className="dash-subtitle">
+                {session
+                    ? `${session.className}. Your lab at a glance`
+                    : `${selectedClass?.name ?? 'No class selected'}. No session is running. Start one from Sessions to begin monitoring.`}
+            </p>
 
             <div className="dash-stats">
                 <div className="dash-card dash-session-card">
                     <p className="dash-label">Session</p>
-                    <h2>{session.name}</h2>
-                    <p className="dash-small">
-                        Type: {session.type}. Status: {session.status}
-                    </p>
+                    {session ? (
+                        <>
+                            <h2>{session.name}</h2>
+                            <p className="dash-small">
+                                Type: {session.type}. Status: {session.status}
+                            </p>
+                        </>
+                    ) : (
+                        <>
+                            <h2>No active session</h2>
+                            <p className="dash-small">
+                                Students can sign in once a session starts.
+                            </p>
+                            <button
+                                type="button"
+                                className="dash-start"
+                                onClick={() => navigate('/instructor/sessions')}
+                            >
+                                Start a session
+                            </button>
+                        </>
+                    )}
                 </div>
 
                 <div className="dash-card">
@@ -186,7 +187,9 @@ function Dashboard() {
                         <span className="dot dot-orange" /> Pending notifications
                     </p>
                     <p className="dash-number">{pending}</p>
-                    <p className="dash-small">needs review</p>
+                    <p className="dash-small">
+                        {pending === 0 ? 'nothing to review' : 'needs review'}
+                    </p>
                     <button
                         type="button"
                         className="dash-linkbtn"
@@ -264,10 +267,14 @@ function Dashboard() {
 
                 <aside className="dash-side">
                     <section className="dash-card">
-                        <h3>Needs attention ({pending})</h3>
+                        <h3>Needs attention{session ? ` (${pending})` : ''}</h3>
 
                             {pendingItems.length === 0 ? (
-                                <p className="dash-small">Nothing needs your attention.</p>
+                                <p className="dash-small">
+                                    {session
+                                        ? 'Nothing needs your attention.'
+                                        : 'Nothing needs attention. Rule conflicts appear here during a session.'}
+                                </p>
                             ) : (pendingItems.map((c) => (
                                 <div key={c.id} className="dash-alert">
                                     <p className="dash-alert-title">
@@ -287,15 +294,19 @@ function Dashboard() {
                             ))
                         )}
 
-                        <p className="dash-small dash-note">
-                            A detected conflict is not proof of misconduct.
-                        </p>
+                        {session && (
+                            <p className="dash-small dash-note">
+                                A detected conflict is not proof of misconduct.
+                            </p>
+                        )}
                     </section>
 
                     <section className="dash-card">
                         <h3>Recent activity</h3>
 
-                        {recentActivity.length === 0 ? (
+                        {!session ? (
+                            <p className="dash-small">No session events yet.</p>
+                        ) : recentActivity.length === 0 ? (
                             <p className="dash-small">No activity yet.</p>
                         ) : (
                             <ul className="dash-activity">
