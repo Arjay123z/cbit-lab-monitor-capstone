@@ -6,6 +6,7 @@ import Sidebar from './Sidebar'
 import { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { INACTIVITY_MS, useInactivity } from "../hooks/useInactivity";
+import LockBanner from './LockBanner'
 import './InstructorLayout.css'
 
 
@@ -44,6 +45,7 @@ function InstructorLayout() {
 
             <main className='layout-main'>
                 <TopBar />
+                <LockBanner />
                 <Outlet />
             </main>
         </div>

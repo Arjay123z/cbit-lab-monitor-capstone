@@ -12,6 +12,7 @@ import { AttendanceProvider } from './context/AttendanceProvider';
 import { UnitProvider } from './context/UnitProvider'
 import { ReservationProvider } from './context/ReservationProvider'
 import { IncidentProvider } from './context/IncidentProvider'
+import { InputLockProvider } from './context/InputLockProvider'
 import './index.css'
 import App from './App'
 
@@ -21,23 +22,25 @@ createRoot(document.getElementById('root')!).render(
             <LabProvider>
                 <ConflictProvider>
                     <RulesProvider>
-                        <SessionProvider>
-                            <AttendanceProvider>
-                                <UnitProvider>
-                                    <ReservationProvider>
-                                        <StudentProvider>
-                                            <SubmissionProvider>
-                                                <AutosaveProvider>
-                                                    <IncidentProvider>                                                        
-                                                        <App />
-                                                    </IncidentProvider>
-                                                </AutosaveProvider>
-                                            </SubmissionProvider>
-                                        </StudentProvider>
-                                    </ReservationProvider>
-                                </UnitProvider>
-                            </AttendanceProvider>
-                        </SessionProvider>
+                        <InputLockProvider>
+                            <SessionProvider>
+                                <AttendanceProvider>
+                                    <UnitProvider>
+                                        <ReservationProvider>
+                                            <StudentProvider>
+                                                <SubmissionProvider>
+                                                    <AutosaveProvider>
+                                                        <IncidentProvider>                                                        
+                                                            <App />
+                                                        </IncidentProvider>
+                                                    </AutosaveProvider>
+                                                </SubmissionProvider>
+                                            </StudentProvider>
+                                        </ReservationProvider>
+                                    </UnitProvider>
+                                </AttendanceProvider>
+                            </SessionProvider>
+                        </InputLockProvider>
                     </RulesProvider>
                 </ConflictProvider>
             </LabProvider>

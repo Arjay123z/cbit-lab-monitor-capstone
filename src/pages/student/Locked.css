@@ -1,0 +1,76 @@
+.lk {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  padding: 16px;
+  cursor: not-allowed;
+}
+
+.lk-card {
+  background: #ffffff;
+  border-radius: 8px;
+  max-width: 460px;
+  width: 100%;
+  padding: 32px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.lk-icon {
+  color: var(--blue);
+}
+
+.lk-card h1 {
+  font-size: 22px;
+}
+
+.lk-lead {
+  font-size: 15px;
+}
+
+.lk-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  width: 100%;
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-top: 6px;
+}
+
+.lk-msg svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.lk-ok {
+  background: var(--green-soft);
+  color: var(--green);
+  border-color: #b9dfc9;
+}
+
+.lk-small {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.lk-demo {
+  margin-top: 10px;
+  background: none;
+  border: none;
+  color: var(--blue);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}

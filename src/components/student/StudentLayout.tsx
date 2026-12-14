@@ -11,6 +11,7 @@ import SignOutDialog from './SignOutDialog'
 import { useSubmissions } from '../../context/submissionContext'
 import { useSessionTimer } from '../../hooks/useSessionTimer'
 import { formatRemaining, nowTime } from '../../utils/time'
+import { useInputLock } from '../../context/inputLockContext'
 import './StudentLayout.css'
 
 const links = [
@@ -30,8 +31,9 @@ function StudentLayout() {
   const { student, signOut } = useStudent()
   const { files, syncAll } = useAutosave()
   const [confirming, setConfirming] = useState(false)
-    const [lost] = usePersistentState('connection-lost', false)
+  const [lost] = usePersistentState('connection-lost', false)
   const prevLost = useRef(lost)
+  const { inputLocked, setInputLocked } = useInputLock()
 
   const { draft, addSubmission } = useSubmissions()
   const [results, setResults] = usePersistentState<Record<string, string | null>>('time-up', {})
@@ -51,6 +53,8 @@ function StudentLayout() {
     if (fileName) {
       addSubmission({ studentId: student.id, fileName, time: nowTime(), status: 'Received' })
     }
+    // When an examination runs out of time, the keyboard and mouse are locked.
+    if (isExam) setInputLocked(true)
   }
   const { remainingMs } = useSessionTimer(session, handleExpire)
   const expired = remainingMs === 0
@@ -69,12 +73,18 @@ function StudentLayout() {
     }
   }, [student, isExam, expired, pathname, navigate])
 
-  // After the time limit, the workspace is closed: only the Time is up page is shown.
+  // After an examination the computer is locked. After any other time limit,
+  // the workspace is closed and only the Time is up page is shown.
   useEffect(() => {
-    if (student && expired && pathname !== '/student/time-up') {
-      navigate('/student/time-up', { replace: true })
+    if (!student) return
+    if (inputLocked) {
+      if (pathname !== '/student/locked') navigate('/student/locked', { replace: true })
+    } else if (expired) {
+      if (pathname !== '/student/time-up') navigate('/student/time-up', { replace: true })
+    } else if (pathname === '/student/locked') {
+      navigate('/student', { replace: true })
     }
-  }, [student, expired, pathname, navigate])
+  }, [student, inputLocked, expired, pathname, navigate])
 
   const monitoring = student !== null && session !== null
   const unsynced = student

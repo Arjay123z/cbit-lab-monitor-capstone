@@ -6,9 +6,11 @@ import { findInstructor } from '../data/instructor'
 import { getSessionId } from '../services/sessions'
 import { SessionContext } from './sessionContext'
 import { useLab } from './labContext'
+import { useInputLock } from './inputLockContext'
 import { usePersistentState } from '../hooks/usePersistentState'
 
 export function SessionProvider({ children }: { children: ReactNode }) {
+    const { setInputLocked } = useInputLock()
     const [sessionsByInstructor, setSessionsByInstructor] = usePersistentState<
         Record<string, Session | null>
     >('sessions', {})
@@ -26,6 +28,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         if (!instructorId) return
 
         const instructorName = findInstructor(instructorId)?.fullName ?? 'Unknown instructor'
+        setInputLocked(false)        
         setSessionsByInstructor((previous) => ({
             ...previous,
             [instructorId]: {
@@ -44,6 +47,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
     function endSession() {
         if (!instructorId) return
+        // When an examination ends, the students' keyboard and mouse are locked.
+        if (session?.type === 'Laboratory Examination') setInputLocked(true)
         setSessionsByInstructor((previous) => ({ ...previous, [instructorId]: null }))
     }
 
