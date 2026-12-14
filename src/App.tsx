@@ -28,6 +28,8 @@ import ExamWorkspace from './pages/student/ExamWorkspace'
 import Attendance from "./pages/instructor/Attendance";
 import Units from "./pages/instructor/Units";
 import Schedule from "./pages/instructor/Schedule";
+import Incidents from "./pages/instructor/Incidents";
+import ReportProblem from './pages/student/ReportProblem'
 
 function App() {
   return (
@@ -48,6 +50,7 @@ function App() {
         <Route path="/instructor/rules" element={<ApplicationRules />} />
         <Route path="/instructor/notifications" element={<Notifications />} />
         <Route path="/instructor/submissions" element={<Submissions />} />
+        <Route path="/instructor/incidents" element={<Incidents />} />
         <Route path="/instructor/events" element={<EventRecords />} />
         <Route path="/instructor/attendance" element={<Attendance />} />
         <Route path="/instructor/units" element={<Units />} />
@@ -63,6 +66,7 @@ function App() {
         <Route path="/student/materials" element={<Materials />} />
         <Route path="/student/submit" element={<SubmitWork />} />
         <Route path="/student/autosave" element={<Autosave />} />
+        <Route path="/student/report" element={<ReportProblem />} />
         <Route path="/student/exam" element={<ExamWorkspace />} />
         <Route path="/student/freeze" element={<FreezeMode />} />
         <Route path="/student/server-unavailable" element={<ServerUnavailable />} />

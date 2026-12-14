@@ -3,7 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import {
     LayoutDashboard, BookOpen, CirclePlay, Users, Send,
     ShieldCheck, Bell, Inbox, ClipboardList, LogOut, UserCheck, Cpu,
-    CalendarDays,
+    CalendarDays, TriangleAlert,
 } from 'lucide-react'
 import { clearSession, getSessionId } from '../services/sessions'
 import { findInstructor } from '../data/instructor'
@@ -23,6 +23,7 @@ const links = [
     {to: '/instructor/attendance', label: 'Attendance', icon: UserCheck},
     {to: '/instructor/units', label: 'Computer Units', icon: Cpu},
     {to: '/instructor/schedule', label: 'Schedule', icon: CalendarDays},
+    {to: '/instructor/incidents', label: 'Incidents', icon: TriangleAlert},
 ]
 
 function Sidebar() {
