@@ -26,6 +26,7 @@ import Reconnected from './pages/student/Reconnected'
 import Autosave from './pages/student/Autosave'
 import ExamWorkspace from './pages/student/ExamWorkspace'
 import Attendance from "./pages/instructor/Attendance";
+import Units from "./pages/instructor/Units";
 
 function App() {
   return (
@@ -48,6 +49,7 @@ function App() {
         <Route path="/instructor/submissions" element={<Submissions />} />
         <Route path="/instructor/events" element={<EventRecords />} />
         <Route path="/instructor/attendance" element={<Attendance />} />
+        <Route path="/instructor/units" element={<Units />} />
       </Route>
 
       <Route path="/student/desktop" element={<StudentDesktop />} />

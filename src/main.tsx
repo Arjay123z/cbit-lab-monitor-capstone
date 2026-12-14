@@ -9,6 +9,7 @@ import { StudentProvider } from './context/StudentProvider'
 import { SubmissionProvider } from './context/SubmissionProvider'
 import { AutosaveProvider } from './context/AutosaveProvider'
 import { AttendanceProvider } from './context/AttendanceProvider';
+import { UnitProvider } from './context/UnitProvider'
 import './index.css'
 import App from './App'
 
@@ -20,13 +21,15 @@ createRoot(document.getElementById('root')!).render(
                     <RulesProvider>
                         <SessionProvider>
                             <AttendanceProvider>
-                                <StudentProvider>
-                                    <SubmissionProvider>
-                                        <AutosaveProvider>
-                                            <App />
-                                        </AutosaveProvider>
-                                    </SubmissionProvider>
-                                </StudentProvider>
+                                <UnitProvider>
+                                    <StudentProvider>
+                                        <SubmissionProvider>
+                                            <AutosaveProvider>
+                                                <App />
+                                            </AutosaveProvider>
+                                        </SubmissionProvider>
+                                    </StudentProvider>
+                                </UnitProvider>
                             </AttendanceProvider>
                         </SessionProvider>
                     </RulesProvider>

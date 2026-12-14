@@ -1,0 +1,165 @@
+.un h1 {
+  font-size: 24px;
+}
+
+.un h2 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.un-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 4px 0 20px;
+}
+
+.un-muted {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.un-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: var(--blue);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.un-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.un-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.un-good {
+  background: var(--green-soft);
+  color: var(--green);
+  border: 1px solid #b9dfc9;
+}
+
+.un-repair {
+  background: var(--orange-soft);
+  color: var(--orange);
+  border: 1px solid var(--orange);
+}
+
+.un-out {
+  background: var(--red-soft);
+  color: var(--red);
+  border: 1px solid var(--red);
+}
+
+.un-table-wrap,
+.un-panel {
+  background: var(--card-bg);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.un-panel {
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.un-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.un-table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: #eef1f5;
+  padding: 10px 12px;
+}
+
+.un-table td {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.un-small {
+  background: #ffffff;
+  border: 1px solid #7a869a;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.un-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.un-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.un-grow {
+  flex: 1;
+  min-width: 220px;
+}
+
+.un-select,
+.un-input {
+  padding: 9px 10px;
+  font-size: 14px;
+  border: 1px solid #7a869a;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.un-panel > label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.un-input-error {
+  border-color: var(--red);
+}
+
+.un-error {
+  font-size: 12px;
+  color: var(--red);
+}
+
+.un-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--blue);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 21px;
+}
