@@ -215,3 +215,7 @@
     gap: 4px;
   }
 }
+
+.ses-label-gap {
+  margin-top: 16px;
+}

@@ -22,7 +22,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         ? sessionsByInstructor[instructorId] ?? null
         : Object.values(sessionsByInstructor).find((s) => s !== null) ?? null
 
-    function startSession(name: string, type: Session['type']) {
+    function startSession(name: string, type: Session['type'], durationMin?: number) {
         if (!instructorId) return
 
         const instructorName = findInstructor(instructorId)?.fullName ?? 'Unknown instructor'
@@ -37,6 +37,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
                 startedBy: instructorName,
                 instructorId,
                 startedAt: Date.now(),
+                durationMin,
             },
         }))
     }

@@ -1,8 +1,10 @@
-import { Bell, CirclePlay, Monitor, MonitorOff } from "lucide-react";
+import { Bell, CirclePlay, Clock, Monitor, MonitorOff } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSession } from "../context/sessionContext";
 import { useConflicts } from "../context/conflictContext";
 import { useLab } from "../context/labContext";
+import { useSessionTimer } from "../hooks/useSessionTimer";
+import { formatRemaining } from "../utils/time";
 
 import './TopBar.css'
 
@@ -15,10 +17,25 @@ function TopBar() {
             ? 0
             : conflicts.filter((c) => c.status === 'pending').length
     const { selectedClass } = useLab()
+    const { remainingMs } = useSessionTimer(session)
 
     return (
         <div className="topbar">
             <div className="topbar-left">
+                {session && remainingMs !== null && (
+                    <span
+                        className={
+                            remainingMs <= 60000
+                                ? 'topbar-chip topbar-chip-urgent'
+                                : 'topbar-chip'
+                        }
+                    >
+                        <Clock size={14} />
+                        {remainingMs === 0
+                            ? 'Time is up'
+                            : `Time left ${formatRemaining(remainingMs)}`}
+                    </span>
+                )}
                 {session ? (
                     <>
                         <strong>{session.name}</strong>

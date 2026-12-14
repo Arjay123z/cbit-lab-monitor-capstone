@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { FileText, Flag, Monitor, MonitorOff, RefreshCw, Upload } from 'lucide-react'
+import { FileText, Flag, Monitor, MonitorOff, RefreshCw, Upload, Clock, } from 'lucide-react'
 import { useAutosave } from '../../context/autosaveContext'
 import { useSession } from '../../context/sessionContext'
 import { useStudent } from '../../context/studentContext'
@@ -8,6 +8,9 @@ import { THIS_WORKSTATION } from '../../data/studentClient'
 import { isUnsynced } from '../../data/savedFiles'
 import { usePersistentState } from '../../hooks/usePersistentState'
 import SignOutDialog from './SignOutDialog'
+import { useSubmissions } from '../../context/submissionContext'
+import { useSessionTimer } from '../../hooks/useSessionTimer'
+import { formatRemaining, nowTime } from '../../utils/time'
 import './StudentLayout.css'
 
 const links = [
@@ -30,6 +33,27 @@ function StudentLayout() {
     const [lost] = usePersistentState('connection-lost', false)
   const prevLost = useRef(lost)
 
+  const { draft, addSubmission } = useSubmissions()
+  const [results, setResults] = usePersistentState<Record<string, string | null>>('time-up', {})
+
+  // When the time limit ends, the student's work is submitted automatically.
+  function handleExpire() {
+    if (!student || !session) return
+    const key = `${session.id}:${student.id}`
+    if (key in results) return
+    const saved = files.filter((f) => f.studentId === student.id)
+    const fileName = draft?.name ?? saved[saved.length - 1]?.name ?? null
+    setResults((previous) => ({
+      ...previous,
+      [key]: fileName,
+      [`last:${student.id}`]: fileName,
+    }))
+    if (fileName) {
+      addSubmission({ studentId: student.id, fileName, time: nowTime(), status: 'Received' })
+    }
+  }
+  const { remainingMs } = useSessionTimer(session, handleExpire)
+  const expired = remainingMs === 0
   // Follow the instructor's "connection loss" switch, only when it changes.
   useEffect(() => {
     if (prevLost.current === lost) return
@@ -40,10 +64,17 @@ function StudentLayout() {
 
   // When the running session is an examination, go to Freeze mode.
   useEffect(() => {
-    if (student && isExam && pathname === '/student/materials') {
+    if (student && isExam && !expired && pathname === '/student/materials') {
       navigate('/student/freeze', { replace: true })
     }
-  }, [student, isExam, pathname, navigate])
+  }, [student, isExam, expired, pathname, navigate])
+
+  // After the time limit, the workspace is closed: only the Time is up page is shown.
+  useEffect(() => {
+    if (student && expired && pathname !== '/student/time-up') {
+      navigate('/student/time-up', { replace: true })
+    }
+  }, [student, expired, pathname, navigate])
 
   const monitoring = student !== null && session !== null
   const unsynced = student
@@ -69,6 +100,12 @@ function StudentLayout() {
         <span>
           CBIT Computer Laboratory – Student Client ({THIS_WORKSTATION})
         </span>
+        {student && remainingMs !== null && (
+          <span className={remainingMs <= 60000 ? 'sc-chip sc-chip-urgent' : 'sc-chip sc-chip-time'}>
+            <Clock size={13} />{' '}
+            {remainingMs === 0 ? 'Time is up' : `Time left ${formatRemaining(remainingMs)}`}
+          </span>
+        )}
         {monitoring ? (
           <span className="sc-chip sc-chip-on">
             <Monitor size={13} /> Monitoring active

@@ -30,6 +30,7 @@ import Units from "./pages/instructor/Units";
 import Schedule from "./pages/instructor/Schedule";
 import Incidents from "./pages/instructor/Incidents";
 import ReportProblem from './pages/student/ReportProblem'
+import TimeUp from './pages/student/TimeUp'
 
 function App() {
   return (
@@ -66,6 +67,7 @@ function App() {
         <Route path="/student/materials" element={<Materials />} />
         <Route path="/student/submit" element={<SubmitWork />} />
         <Route path="/student/autosave" element={<Autosave />} />
+        <Route path="/student/time-up" element={<TimeUp />} />
         <Route path="/student/report" element={<ReportProblem />} />
         <Route path="/student/exam" element={<ExamWorkspace />} />
         <Route path="/student/freeze" element={<FreezeMode />} />
