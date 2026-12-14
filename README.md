@@ -3,7 +3,7 @@
 Frontend of the Class Monitoring and Management System for the Computer Laboratory of CBIT (College of Business and Information Technology), MSU-Naawan.
 Built with React, TypeScript, and Vite. It follows the project SRS (FR-01 to FR-15) and the Figma design, and it runs on mock data. There is no backend yet.
 
-- Live site: https://class-monitoring-frontend.vercel.app
+- Live site: https://cbit-lab-monitor-capstone.vercel.app
 
 ## Requirements
 
