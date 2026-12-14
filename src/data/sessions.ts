@@ -7,6 +7,7 @@ export type Session = {
     startedBy: string
     instructorId: string
     startedAt?: number
+    durationMin?: number
 }
 
 export const currentSession: Session = {

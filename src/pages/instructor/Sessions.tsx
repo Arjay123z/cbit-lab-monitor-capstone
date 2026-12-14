@@ -56,12 +56,14 @@ function Sessions() {
     const [type, setType] = useState<SessionType | null>(null)
     const [nameError, setNameError] = useState('')
     const [confirmOpen, setConfirmOpen] = useState(false)
+    const [limit, setLimit] = useState('0')
 
     function begin(chosen: SessionType) {
-        startSession(name.trim(), chosen)
+        startSession(name.trim(), chosen, limit === '0' ? undefined : Number(limit))
         setConfirmOpen(false)
         setName('')
         setType(null)
+        setLimit('0')
     }
 
     function handleSubmit(event: FormEvent) {
@@ -114,6 +116,14 @@ function Sessions() {
                         <div className="ses-row">
                             <dt>Type</dt>
                             <dd>{session.type}</dd>
+                        </div>
+                        <div className="ses-row">
+                            <dt>Time limit</dt>
+                            <dd>
+                                {session.durationMin
+                                    ? `${session.durationMin} minute${session.durationMin === 1 ? '' : 's'}. Student work is submitted automatically when time runs out.`
+                                    : 'No time limit'}
+                            </dd>
                         </div>
                         <div className="ses-row">
                             <dt>Rules</dt>
@@ -204,6 +214,29 @@ function Sessions() {
                         </label>
                     ))}
                 </div>
+                
+                <label htmlFor="sessionLimit" className="ses-label ses-label-gap">
+                    Time limit
+                </label>
+                <select
+                    id="sessionLimit"
+                    className="ses-input"
+                    value={limit}
+                    onChange={(e) => setLimit(e.target.value)}
+                >
+                    <option value="0">No time limit</option>
+                    <option value="1">1 minute (for demo)</option>
+                    <option value="15">15 minutes</option>
+                    <option value="30">30 minutes</option>
+                    <option value="45">45 minutes</option>
+                    <option value="60">1 hour</option>
+                    <option value="90">1 hour 30 minutes</option>
+                    <option value="120">2 hours</option>
+                </select>
+                <p className="ses-hint">
+                    When time runs out, students' work is submitted automatically and their
+                    workspace closes.
+                </p>
 
                 <div className="ses-info">
                     <Info size={16} />

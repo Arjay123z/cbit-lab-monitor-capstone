@@ -3,7 +3,7 @@ import type { Session } from '../data/sessions'
 
 export type SessionContextValue = {
   session: Session | null
-  startSession: (name: string, type: Session['type']) => void
+  startSession: (name: string, type: Session['type'], durationMin?: number) => void
   endSession: () => void
 }
 

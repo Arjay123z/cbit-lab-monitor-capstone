@@ -67,3 +67,8 @@
     color: var(--text-muted);
     border: 1px dashed var(--text-muted);
 }
+
+.topbar-chip-urgent {
+    background: var(--red-soft);
+    color: var(--red);
+}

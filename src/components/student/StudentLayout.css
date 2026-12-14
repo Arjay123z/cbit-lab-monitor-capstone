@@ -244,3 +244,13 @@
     gap: 8px;
   }
 }
+
+.sc-chip-time {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.sc-chip-urgent {
+  background: var(--red-soft);
+  color: var(--red);
+}
