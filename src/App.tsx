@@ -27,6 +27,7 @@ import Autosave from './pages/student/Autosave'
 import ExamWorkspace from './pages/student/ExamWorkspace'
 import Attendance from "./pages/instructor/Attendance";
 import Units from "./pages/instructor/Units";
+import Schedule from "./pages/instructor/Schedule";
 
 function App() {
   return (
@@ -50,6 +51,7 @@ function App() {
         <Route path="/instructor/events" element={<EventRecords />} />
         <Route path="/instructor/attendance" element={<Attendance />} />
         <Route path="/instructor/units" element={<Units />} />
+        <Route path="/instructor/schedule" element={<Schedule />} />
       </Route>
 
       <Route path="/student/desktop" element={<StudentDesktop />} />
