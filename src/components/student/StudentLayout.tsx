@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { FileText, Monitor, MonitorOff, RefreshCw, Upload } from 'lucide-react'
+import { FileText, Flag, Monitor, MonitorOff, RefreshCw, Upload } from 'lucide-react'
 import { useAutosave } from '../../context/autosaveContext'
 import { useSession } from '../../context/sessionContext'
 import { useStudent } from '../../context/studentContext'
@@ -14,6 +14,7 @@ const links = [
   { to: '/student/materials', label: 'Materials', icon: FileText },
   { to: '/student/submit', label: 'Submit your work', icon: Upload },
   { to: '/student/autosave', label: 'Auto-save', icon: RefreshCw },
+  { to: '/student/report', label: 'Report a problem', icon: Flag },
 ]
 
 function StudentLayout() {
