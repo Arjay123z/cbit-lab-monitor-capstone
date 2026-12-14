@@ -36,6 +36,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
                 className: selectedClass?.name ?? 'No class selected',
                 startedBy: instructorName,
                 instructorId,
+                startedAt: Date.now(),
             },
         }))
     }

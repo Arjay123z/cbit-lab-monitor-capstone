@@ -5,12 +5,15 @@ import { StudentContext } from './studentContext'
 import { workstations } from '../data/workstations'
 import { THIS_WORKSTATION } from '../data/studentClient'
 import type { Student } from '../data/students'
+import { useAttendance } from './attendanceContext'
+import { LATE_AFTER_MS } from '../data/attendance'
 import { usePersistentState } from '../hooks/usePersistentState'
 
 export function StudentProvider({ children }: { children: ReactNode }) {
   const { students, enrollments, classes } = useLab()
   const { session } = useSession()
-    const [student, setStudent] = usePersistentState<Student | null>('student', null)
+  const { recordAttendance } = useAttendance()
+  const [student, setStudent] = usePersistentState<Student | null>('student', null)
   function signIn(rawId: string): string | null {
     const id = rawId.trim().toUpperCase()
     const found = students.find((s) => s.id === id)
@@ -42,6 +45,21 @@ export function StudentProvider({ children }: { children: ReactNode }) {
       )
     if (!enrolled) {
       return 'You are not enrolled in this class, so you cannot join this session. Ask your instructor to enroll you.'
+    }
+
+    // Signing in is the attendance: it is recorded automatically.
+    if (session) {
+      const now = Date.now()
+      const startedAt = session.startedAt ?? now
+      recordAttendance({
+        sessionId: session.id,
+        sessionName: session.name,
+        className: session.className,
+        studentId: found.id,
+        workstation: THIS_WORKSTATION,
+        signedInAt: now,
+        status: now - startedAt > LATE_AFTER_MS ? 'Late' : 'Present',
+      })
     }
 
     setStudent(found)

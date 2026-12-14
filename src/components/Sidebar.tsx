@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import {
     LayoutDashboard, BookOpen, CirclePlay, Users, Send,
-    ShieldCheck, Bell, Inbox, ClipboardList, LogOut,
+    ShieldCheck, Bell, Inbox, ClipboardList, LogOut, UserCheck,
 } from 'lucide-react'
 import { clearSession, getSessionId } from '../services/sessions'
 import { findInstructor } from '../data/instructor'
@@ -19,6 +19,7 @@ const links = [
     {to: '/instructor/notifications', label: 'Notifications', icon: Bell},
     {to: '/instructor/submissions', label: 'Submissions', icon: Inbox},
     {to: '/instructor/events', label: 'Event Records', icon: ClipboardList},
+    {to: '/instructor/attendance', label: 'Attendance', icon: UserCheck},
 ]
 
 function Sidebar() {

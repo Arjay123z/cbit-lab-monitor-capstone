@@ -25,6 +25,7 @@ import ServerUnavailable from './pages/student/ServerUnavailable'
 import Reconnected from './pages/student/Reconnected'
 import Autosave from './pages/student/Autosave'
 import ExamWorkspace from './pages/student/ExamWorkspace'
+import Attendance from "./pages/instructor/Attendance";
 
 function App() {
   return (
@@ -46,6 +47,7 @@ function App() {
         <Route path="/instructor/notifications" element={<Notifications />} />
         <Route path="/instructor/submissions" element={<Submissions />} />
         <Route path="/instructor/events" element={<EventRecords />} />
+        <Route path="/instructor/attendance" element={<Attendance />} />
       </Route>
 
       <Route path="/student/desktop" element={<StudentDesktop />} />
