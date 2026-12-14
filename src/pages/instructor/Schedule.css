@@ -1,0 +1,135 @@
+.sc h1 {
+  font-size: 24px;
+}
+
+.sc h2 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.sc-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 4px 0 20px;
+}
+
+.sc-muted {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.sc-panel {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.sc-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.sc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.sc-input {
+  padding: 9px 10px;
+  font-size: 14px;
+  border: 1px solid #7a869a;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.sc-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--blue);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.sc-error {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--red);
+  background: var(--red-soft);
+  border: 1px solid var(--red);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.sc-day {
+  margin-bottom: 14px;
+}
+
+.sc-day h3 {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.sc-today {
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border: 1px solid var(--blue);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.sc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sc-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.sc-class {
+  margin-left: 12px;
+}
+
+.sc-type {
+  margin-left: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.sc-by {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.sc-small {
+  background: #ffffff;
+  border: 1px solid #7a869a;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
