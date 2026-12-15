@@ -108,10 +108,10 @@ function SubmitWork() {
 
     window.setTimeout(() => {
       if (firstAttempt) {
-        addSubmission({ studentId, fileName, time: nowTime(), status: 'Failed' })
+        addSubmission({ studentId, fileName, time: nowTime(), status: 'Failed', sessionId: session?.id })
         setPhase('failed')
       } else {
-        addSubmission({ studentId, fileName, time: nowTime(), status: 'Received' })
+        addSubmission({ studentId, fileName, time: nowTime(), status: 'Received', sessionId: session?.id })
         setDraft(null)
         setPhase('received')
       }

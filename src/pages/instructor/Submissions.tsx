@@ -19,6 +19,8 @@ function Submissions() {
   }))
   for (const s of submissions) {
     if (s.status !== 'Received') continue
+      // Files from other sessions belong to their own session.
+    if (s.sessionId && s.sessionId !== session?.id) continue
     const name = students.find((st) => st.id === s.studentId)?.name ?? s.studentId
     const file: SubmittedFile = { name: s.fileName, time: s.time }
     const row = rows.find((r) => r.student === name)

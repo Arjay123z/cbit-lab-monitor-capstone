@@ -21,6 +21,7 @@ export type Incident = {
   studentId: string
   studentName: string
   sessionName: string | null
+  sessionId?: string
   kind: IncidentKind
   part: Part | null
   description: string
@@ -37,6 +38,7 @@ export const initialIncidents: Incident[] = [
     studentId: 'SAMPLE-0003',
     studentName: 'Student C',
     sessionName: 'Activity 0',
+    sessionId: 'SES-000',
     kind: 'Program not responding',
     part: null,
     description: 'The code editor froze for several minutes while compiling.',

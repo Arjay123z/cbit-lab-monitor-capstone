@@ -46,6 +46,7 @@ function ReportProblem() {
       studentId: student.id,
       studentName: student.name,
       sessionName: session ? session.name : null,
+      sessionId: session?.id,
       kind,
       part: hardware ? part : null,
       description: text,

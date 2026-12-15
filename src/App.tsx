@@ -31,6 +31,7 @@ import Schedule from "./pages/instructor/Schedule";
 import Incidents from "./pages/instructor/Incidents";
 import ReportProblem from './pages/student/ReportProblem'
 import TimeUp from './pages/student/TimeUp'
+import Reports from "./pages/instructor/Reports";
 
 function App() {
   return (
@@ -53,6 +54,7 @@ function App() {
         <Route path="/instructor/submissions" element={<Submissions />} />
         <Route path="/instructor/incidents" element={<Incidents />} />
         <Route path="/instructor/events" element={<EventRecords />} />
+        <Route path="/instructor/reports" element={<Reports />} />
         <Route path="/instructor/attendance" element={<Attendance />} />
         <Route path="/instructor/units" element={<Units />} />
         <Route path="/instructor/schedule" element={<Schedule />} />

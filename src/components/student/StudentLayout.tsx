@@ -49,7 +49,13 @@ function StudentLayout() {
       [`last:${student.id}`]: fileName,
     }))
     if (fileName) {
-      addSubmission({ studentId: student.id, fileName, time: nowTime(), status: 'Received' })
+        addSubmission({
+        studentId: student.id,
+        fileName,
+        time: nowTime(),
+        status: 'Received',
+        sessionId: session.id,
+      })
     }
   }
   const { remainingMs } = useSessionTimer(session, handleExpire)

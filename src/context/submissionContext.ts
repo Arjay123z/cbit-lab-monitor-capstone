@@ -8,6 +8,7 @@ export type SubmissionItem = {
   fileName: string
   time: string
   status: SubmissionStatus
+  sessionId?: string
 }
 
 export type Draft = {
