@@ -11,13 +11,14 @@ export type Conflict = {
   time: string
   status: ConflictStatus
   response: ConflictResponse | null
-  sessionId?: String
+  sessionId?: string
   warningSeen?: boolean
   result?: 'closed'
 }
 export const initialConflicts: Conflict[] = [
   {
     id: 'CF-001',
+    sessionId: 'SES-000',
     workstation: 'PC-03',
     student: 'Student C',
     studentId: 'SAMPLE-0003',
