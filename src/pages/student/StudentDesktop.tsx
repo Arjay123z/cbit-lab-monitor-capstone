@@ -106,6 +106,7 @@ function StudentDesktop() {
           application: exe,
           rule: `${set.mode === 'blocklist' ? 'Blocklist' : 'Allowlist'}: ${exe}`,
           time: nowTime(),
+          sessionId: session?.id,
         })
       }
     }

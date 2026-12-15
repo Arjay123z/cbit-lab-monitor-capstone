@@ -11,6 +11,7 @@ export type Conflict = {
   time: string
   status: ConflictStatus
   response: ConflictResponse | null
+  sessionId?: String
   warningSeen?: boolean
   result?: 'closed'
 }
