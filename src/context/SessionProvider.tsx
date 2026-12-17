@@ -70,7 +70,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
 
     return (
-<SessionContext.Provider value={{ session, sessionLog, startSession, endSession }}>
+        <SessionContext.Provider value={{ session, sessionLog, startSession, endSession }}>
             {children}
         </SessionContext.Provider>
     )
